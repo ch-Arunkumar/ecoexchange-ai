@@ -1,5 +1,6 @@
 import React from 'react';
 import { Hero } from '@/components/sections/Hero';
+import { StatsSection } from '@/components/home/StatsSection';
 import { Container } from '@/layout/Container';
 import { Section } from '@/layout/Section';
 import { BackgroundPattern } from '@/layout/BackgroundPattern';
@@ -17,24 +18,8 @@ export const LandingPage: React.FC = () => {
       {/* 1. HERO SECTION */}
       <Hero />
 
-      {/* 2. STATISTICS SECTION SKELETON */}
-      <Section padding="sm" className="bg-white border-y border-[#E5E7EB]">
-        <Container>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {[
-              { label: 'Total Waste Diverted', placeholder: '--- MT' },
-              { label: 'CO2 Emission Offset', placeholder: '--- Tons' },
-              { label: 'Active Manufacturers', placeholder: '--- Companies' },
-              { label: 'AI Match Accuracy', placeholder: '--.-%' },
-            ].map((stat, idx) => (
-              <div key={idx} className="p-4">
-                <div className="text-2xl sm:text-3xl font-bold font-heading text-[#0F172A]">{stat.placeholder}</div>
-                <div className="text-xs sm:text-sm font-medium text-[#6B7280] mt-1">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
+      {/* 2. LIVE IMPACT STATISTICS SECTION */}
+      <StatsSection />
 
       {/* 3. FEATURES SECTION SKELETON */}
       <Section padding="md">
