@@ -17,6 +17,7 @@ export const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [selectedRole, setSelectedRole] = useState(searchParams.get('role') || 'Manufacturer');
 
   useEffect(() => {
     const token = searchParams.get('token');
@@ -97,6 +98,32 @@ export const Login = () => {
             {error}
           </motion.div>
         )}
+
+        {/* Role Selector */}
+        <div className="flex gap-2 mb-1">
+          <button
+            type="button"
+            onClick={() => setSelectedRole('Manufacturer')}
+            className={`flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border cursor-pointer ${
+              selectedRole === 'Manufacturer'
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20'
+                : 'bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+            }`}
+          >
+            Manufacturer
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedRole('Buyer')}
+            className={`flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border cursor-pointer ${
+              selectedRole === 'Buyer'
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20'
+                : 'bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+            }`}
+          >
+            Buyer
+          </button>
+        </div>
 
         {/* Email Field */}
         <div>
@@ -183,7 +210,7 @@ export const Login = () => {
         </motion.button>
 
         {/* Social Logins */}
-        <SocialLogin loading={loading} selectedRole={searchParams.get('role') || 'Manufacturer'} />
+        <SocialLogin loading={loading} selectedRole={selectedRole} />
 
         {/* Create Account Link */}
         <p className="text-center text-xs text-slate-500 dark:text-slate-400 pt-3">
