@@ -306,8 +306,11 @@ class AuthController {
 
   googleInitiate(req, res) {
     const clientId = process.env.GOOGLE_CLIENT_ID;
-    const redirectUri = process.env.GOOGLE_CALLBACK_URL || 'http://localhost:5000/api/v1/auth/google/callback';
-    const frontendUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+    const host = req.get('host');
+    const defaultCallback = `${protocol}://${host}/api/v1/auth/google/callback`;
+    const redirectUri = process.env.GOOGLE_CALLBACK_URL || defaultCallback;
+    const frontendUrl = process.env.CLIENT_URL || 'https://ecoexchange-ai.vercel.app';
 
     if (!clientId || !clientId.trim()) {
       return res.redirect(`${frontendUrl}/login?error=${encodeURIComponent('Google Client ID is missing in backend .env file')}`);
