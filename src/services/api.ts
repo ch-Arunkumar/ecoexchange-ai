@@ -1,5 +1,14 @@
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
-export const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (typeof window !== 'undefined' && window.location.hostname !== 'localhost'
+    ? 'https://ecoexchange-ai.onrender.com/api/v1'
+    : 'http://localhost:5000/api/v1');
+
+export const SOCKET_URL =
+  import.meta.env.VITE_SOCKET_URL ||
+  (typeof window !== 'undefined' && window.location.hostname !== 'localhost'
+    ? 'https://ecoexchange-ai.onrender.com'
+    : 'http://localhost:5000');
 
 export async function fetchClient<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const token = localStorage.getItem('accessToken');
