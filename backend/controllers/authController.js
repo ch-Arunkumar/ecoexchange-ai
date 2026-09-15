@@ -390,6 +390,51 @@ class AuthController {
     }
   }
 
+  async googleTokenLogin(req, res) {
+    try {
+      const { credential, role } = req.body;
+
+      if (!credential) {
+        return res.status(400).json({ status: 'fail', message: 'Google credential token is required.' });
+      }
+
+      // Verify the Google ID token
+      const clientId = process.env.GOOGLE_CLIENT_ID;
+      const tokenInfoRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${credential}`);
+      const tokenInfo = await tokenInfoRes.json();
+
+      if (!tokenInfoRes.ok || tokenInfo.aud !== clientId) {
+        throw new Error('Invalid Google credential token.');
+      }
+
+      if (!tokenInfo.email) {
+        throw new Error('Google did not return a valid email address.');
+      }
+
+      const requestedRole = role || 'Manufacturer';
+
+      const authData = await authService.handleOAuthUser({
+        email: tokenInfo.email,
+        fullName: tokenInfo.name || tokenInfo.given_name || 'Google User',
+        provider: 'google',
+        requestedRole,
+      });
+
+      res.json({
+        status: 'success',
+        accessToken: authData.accessToken,
+        refreshToken: authData.refreshToken,
+        user: authData.user,
+      });
+    } catch (err) {
+      console.error('❌ Google token login error:', err.message);
+      res.status(401).json({
+        status: 'fail',
+        message: err.message || 'Google sign-in failed.',
+      });
+    }
+  }
+
   microsoftInitiate(req, res) {
     const clientId = process.env.MICROSOFT_CLIENT_ID;
     const redirectUri = process.env.MICROSOFT_CALLBACK_URL || 'http://localhost:5000/api/v1/auth/microsoft/callback';

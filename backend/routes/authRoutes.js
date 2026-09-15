@@ -48,6 +48,7 @@ router.post('/reset-password', recoveryLimiter, validateResetPassword, validateR
 // 4. OAuth Endpoints
 router.get('/google', (req, res) => authController.googleInitiate(req, res));
 router.get('/google/callback', (req, res) => authController.googleCallback(req, res));
+router.post('/google/token', (req, res) => authController.googleTokenLogin(req, res));
 router.get('/microsoft', (req, res) => authController.microsoftInitiate(req, res));
 router.get('/microsoft/callback', (req, res) => authController.microsoftCallback(req, res));
 
