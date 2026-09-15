@@ -14,9 +14,9 @@ export const Section: React.FC<SectionProps> = ({
 }) => {
   const paddings = {
     none: 'py-0',
-    sm: 'py-10 md:py-14',
-    md: 'py-16 md:py-24',
-    lg: 'py-24 md:py-32',
+    sm: 'py-4 md:py-6',
+    md: 'py-6 md:py-10',
+    lg: 'py-10 md:py-14',
   };
 
   return (

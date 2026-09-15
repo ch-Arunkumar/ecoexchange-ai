@@ -11,4 +11,20 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  server: {
+    port: 5173,
+    strictPort: true,
+    watch: {
+      ignored: [
+        '**/backend/**',
+        '**/ai-service/**',
+        '**/dist/**',
+        '**/.git/**',
+        '**/*.log',
+      ],
+    },
+    hmr: {
+      overlay: false,
+    },
+  },
 })

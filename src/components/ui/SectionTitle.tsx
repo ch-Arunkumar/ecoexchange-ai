@@ -44,18 +44,18 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
       whileInView="visible"
       viewport={{ once: true, margin: '-40px' }}
       variants={fadeUpVariant}
-      className={cn('flex flex-col max-w-3xl mb-12 md:mb-16', alignStyles[effectiveAlign], className)}
+      className={cn('flex flex-col max-w-3xl mb-6 md:mb-8', alignStyles[effectiveAlign], className)}
     >
       {badge && (
-        <Badge variant="info" className="mb-3">
+        <Badge variant="info" className="mb-2">
           {badge}
         </Badge>
       )}
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F172A] leading-tight font-heading">
+      <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-white leading-tight font-heading">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-base md:text-lg text-[#6B7280] leading-relaxed font-normal">
+        <p className="mt-2 text-sm md:text-base text-[#6B7280] dark:text-slate-400 leading-relaxed font-normal">
           {subtitle}
         </p>
       )}

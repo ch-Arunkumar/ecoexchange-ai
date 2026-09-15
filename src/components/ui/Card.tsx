@@ -30,11 +30,11 @@ export const Card: React.FC<CardProps> = ({
     <motion.div
       whileHover={isHoverable ? { y: -4, transition: { duration: 0.2 } } : undefined}
       className={cn(
-        'rounded-2xl transition-all border border-[#E5E7EB]',
+        'rounded-2xl transition-all border border-[#E5E7EB] dark:border-slate-800',
         paddingClass,
         glass
-          ? 'glass-card shadow-sm'
-          : 'bg-white shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.08)]',
+          ? 'glass-card shadow-sm dark:bg-slate-900/60 dark:border-slate-800'
+          : 'bg-white dark:bg-slate-900 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.08)]',
         className
       )}
       {...props}

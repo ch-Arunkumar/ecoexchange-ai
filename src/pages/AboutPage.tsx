@@ -11,7 +11,7 @@ export const AboutPage: React.FC = () => {
       <Helmet>
         <title>About Us | AI Industrial Waste Exchange</title>
       </Helmet>
-      <Section padding="lg">
+      <Section padding="sm">
         <Container>
           <SectionTitle
             badge="About Platform"
@@ -20,14 +20,14 @@ export const AboutPage: React.FC = () => {
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <Card className="p-8">
-              <h3 className="text-xl font-bold text-[#0F172A] mb-3">Our Mission</h3>
-              <p className="text-[#6B7280] leading-relaxed text-sm">
+              <h3 className="text-xl font-bold text-[#0F172A] dark:text-white mb-3">Our Mission</h3>
+              <p className="text-[#6B7280] dark:text-slate-400 leading-relaxed text-sm">
                 To empower manufacturing ecosystems to list, evaluate, and sell byproduct materials seamlessly, creating zero-waste supply chains across global industries.
               </p>
             </Card>
             <Card className="p-8">
-              <h3 className="text-xl font-bold text-[#0F172A] mb-3">Core Technology</h3>
-              <p className="text-[#6B7280] leading-relaxed text-sm">
+              <h3 className="text-xl font-bold text-[#0F172A] dark:text-white mb-3">Core Technology</h3>
+              <p className="text-[#6B7280] dark:text-slate-400 leading-relaxed text-sm">
                 Combining PostgreSQL transactional integrity, Neo4j graph relational mapping, TensorFlow classification models, and Google Maps location routing.
               </p>
             </Card>

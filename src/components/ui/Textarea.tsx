@@ -14,7 +14,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="flex flex-col gap-1.5 w-full">
         {label && (
-          <label htmlFor={textareaId} className="text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
+          <label htmlFor={textareaId} className="text-xs font-semibold uppercase tracking-wider text-[#0F172A] dark:text-slate-200">
             {label}
           </label>
         )}
@@ -23,7 +23,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           rows={rows}
           className={cn(
-            'w-full bg-white border border-[#E5E7EB] text-[#111827] placeholder:text-[#9CA3AF] text-sm rounded-xl px-3.5 py-2.5 transition-all focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent disabled:bg-slate-50 disabled:opacity-70 resize-y',
+            'w-full bg-white dark:bg-slate-900 border border-[#E5E7EB] dark:border-slate-800 text-[#111827] dark:text-white placeholder:text-[#9CA3AF] dark:placeholder:text-slate-500 text-sm rounded-xl px-3.5 py-2.5 transition-all focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent disabled:bg-slate-50 dark:disabled:bg-slate-950 disabled:opacity-70 resize-y',
             error && 'border-red-500 focus:ring-red-500',
             className
           )}

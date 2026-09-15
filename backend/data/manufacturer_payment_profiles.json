@@ -1,0 +1,20 @@
+{
+  "449": {
+    "companyId": 449,
+    "upiId": "arun@ybl",
+    "displayName": "arun",
+    "businessPaymentName": "arun",
+    "qrImageUrl": null,
+    "paymentInstructions": "Pay only the exact amount shown inside the Deal.",
+    "updatedAt": "2026-09-08T09:37:37.206Z"
+  },
+  "460": {
+    "companyId": 460,
+    "upiId": "cmrtc@okaxis",
+    "displayName": "CMRTC QR",
+    "businessPaymentName": "CMRTC Industries",
+    "qrImageUrl": "https://res.cloudinary.com/jn7xjzyg/image/upload/v1788999999/brand_new_mfg460_qr.png",
+    "paymentInstructions": "Pay only the exact amount shown inside the Deal.",
+    "updatedAt": "2026-09-07T06:44:06.150Z"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "model_type": "RandomForestRegressor",
+  "model_version": "v2.0-Scikit-ML",
+  "dataset_source": "Synthetic EcoExchange Dataset (Labeled)",
+  "training_samples": 800,
+  "test_samples": 200,
+  "features": [
+    "cat_match",
+    "quality_grade",
+    "quantity_score",
+    "budget_score",
+    "location_score",
+    "carbon_score"
+  ],
+  "metrics": {
+    "mae": 1.5951,
+    "mse": 4.0314,
+    "rmse": 2.0078,
+    "r2_score": 0.9431
+  },
+  "trained_at": "2026-08-08 13:34:21"
+}

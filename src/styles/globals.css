@@ -1,19 +1,36 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
     --color-primary: #0F172A;
     --color-accent-green: #22C55E;
     --color-accent-blue: #2563EB;
-    --color-background: #FAFAFA;
+    --color-background: #F8FAFC;
+    --color-surface: #FFFFFF;
     --color-card: #FFFFFF;
-    --color-border: #E5E7EB;
-    --color-text: #111827;
-    --color-muted: #6B7280;
+    --color-border: #E2E8F0;
+    --color-text: #0F172A;
+    --color-text-secondary: #64748B;
+    --color-muted: #64748B;
 
     --font-heading: 'Poppins', sans-serif;
     --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --color-primary: #38BDF8;
+    --color-accent-green: #4ADE80;
+    --color-accent-blue: #60A5FA;
+    --color-background: #090D16;
+    --color-surface: #0F172A;
+    --color-card: #1E293B;
+    --color-border: #334155;
+    --color-text: #F8FAFC;
+    --color-text-secondary: #94A3B8;
+    --color-muted: #94A3B8;
   }
 
   html {
@@ -23,6 +40,13 @@
     color: var(--color-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    transition: background-color 300ms ease, color 300ms ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -40,26 +64,42 @@
   background: #F1F5F9;
 }
 
+.dark ::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
   border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
 
-/* Custom Text Selection */
-::selection {
-  background-color: #2563EB20;
-  color: #0F172A;
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
 }
 
-/* Utilities */
+/* Custom Text Selection */
+::selection {
+  background-color: #2563EB30;
+  color: inherit;
+}
+
+/* Glassmorphic Utilities */
 .glass-nav {
   background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass-nav {
+  background-color: rgba(15, 23, 42, 0.85);
 }
 
 .glass-card {
@@ -67,4 +107,9 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+.dark .glass-card {
+  background-color: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(51, 65, 85, 0.8);
 }

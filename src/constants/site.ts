@@ -3,5 +3,5 @@ export const SITE_CONFIG = {
   fullName: 'AI-Powered Industrial Waste Exchange Platform',
   description: 'Enterprise AI & Graph platform facilitating circular economy matches between industrial waste producers and secondary manufacturers.',
   url: 'https://ecoexchange.ai',
-  supportEmail: 'support@ecoexchange.ai',
+  supportEmail: 'lollypop11001100@gmail.com',
 };
